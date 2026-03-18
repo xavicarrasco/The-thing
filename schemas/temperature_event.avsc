@@ -1,0 +1,10 @@
+{
+  "type": "record",
+  "name": "TemperatureEvent",
+  "namespace": "com.thething.telemetry",
+  "fields": [
+    {"name": "device_id", "type": "string"},
+    {"name": "value", "type": "double"},
+    {"name": "timestamp", "type": "long"}
+  ]
+}

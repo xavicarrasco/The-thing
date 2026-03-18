@@ -1,0 +1,39 @@
+# Build outputs
+/telemetry-service
+/telemetry-service.exe
+/frontend/dist/
+/frontend/out-tsc/
+/cmd/simulate-device/simulate-device
+/cmd/simulate-device/simulate-device.exe
+
+# Go workspace
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+vendor/
+go.work
+go.work.sum
+coverage.txt
+
+# Node/Angular
+/frontend/node_modules/
+/frontend/.angular/
+npm-debug.log
+yarn-error.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS Data
+.DS_Store
+Thumbs.db
+
+# Docker Data Volume (Postgres)
+postgres_data/

@@ -1,0 +1,80 @@
+<div class="min-h-screen bg-gray-100 p-8 flex flex-col items-center">
+  <div class="max-w-5xl w-full bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100">
+    
+    <!-- Header Area -->
+    <div class="bg-gradient-to-r from-blue-600 to-indigo-700 p-6 flex justify-between items-center text-white">
+      <div>
+        <h1 class="text-3xl font-extrabold tracking-tight">The Thing</h1>
+        <p class="text-blue-100 font-medium mt-1">Real-time Telemetry Dashboard</p>
+      </div>
+      
+      <div class="flex flex-col items-end gap-2">
+        <div class="flex items-center space-x-3 bg-white/10 rounded-lg p-2 backdrop-blur-sm border border-white/20">
+          <label for="deviceSelect" class="text-sm font-semibold uppercase tracking-wider text-blue-100">Device:</label>
+          <select 
+            id="deviceSelect"
+            [(ngModel)]="selectedDevice" 
+            (change)="onDeviceChange()"
+            class="bg-white/20 text-white border-0 rounded px-3 py-1.5 focus:ring-2 focus:ring-white outline-none cursor-pointer font-medium transition-all"
+          >
+            <option *ngFor="let device of devices" [value]="device" class="text-gray-900 font-medium">{{ device }}</option>
+          </select>
+        </div>
+
+        <!-- Connection Status -->
+        <div *ngIf="deviceInfo" class="flex items-center text-xs font-medium px-2 py-1 rounded-full border mt-1" 
+             [ngClass]="deviceInfo.IsActive ? 'bg-green-500/20 text-green-100 border-green-500/50' : 'bg-red-500/20 text-red-100 border-red-500/50'">
+          <span class="w-2 h-2 rounded-full mr-2" 
+                [ngClass]="deviceInfo.IsActive ? 'bg-green-400 animate-pulse' : 'bg-red-400'"></span>
+          {{ deviceInfo.IsActive ? 'Connected & Active' : 'Disconnected / Inactive' }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="p-8">
+      
+      <!-- Status & Error Messages -->
+      <div *ngIf="isLoading" class="flex justify-center items-center h-64 text-blue-500 font-semibold text-lg flex-col animate-pulse">
+        <svg class="w-10 h-10 mb-3 animate-spin" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+        Fetching Telemetry...
+      </div>
+
+      <div *ngIf="!isLoading && errorMessage" class="bg-red-50 text-red-600 p-5 rounded-xl border border-red-200 shadow-inner flex items-center">
+        <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        {{ errorMessage }}
+      </div>
+
+      <!-- Chart Display area -->
+      <div *ngIf="!isLoading && !errorMessage" class="animate-fade-in-up">
+        
+        <div class="flex justify-between items-end mb-6">
+          <h2 class="text-xl font-bold text-gray-800">Temperature History</h2>
+          
+          <div class="flex items-center text-sm font-medium text-gray-500 bg-gray-50 px-3 py-1.5 rounded-full border border-gray-200">
+            <span class="w-2 h-2 rounded-full bg-green-500 mr-2 animate-pulse"></span>
+            Total Readings: <span class="text-gray-900 ml-1 font-bold">{{ readings.length }}</span>
+          </div>
+        </div>
+
+        <div *ngIf="readings.length > 0" class="h-[400px] w-full relative bg-gray-50 rounded-xl p-4 border border-gray-100 shadow-inner">
+          <canvas baseChart
+                  [data]="lineChartData"
+                  [options]="lineChartOptions"
+                  [type]="'line'">
+          </canvas>
+        </div>
+
+        <!-- Empty state block -->
+        <div *ngIf="readings.length === 0" class="flex flex-col items-center justify-center py-20 bg-gray-50 rounded-xl border-2 border-dashed border-gray-200">
+          <svg class="w-16 h-16 text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+          <h3 class="text-lg font-semibold text-gray-600 text-center">No telemetry data recorded.</h3>
+          <p class="text-gray-400 text-sm mt-1 max-w-sm text-center">Make sure the device is active and sending temperature readings.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
